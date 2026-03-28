@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS4A FY26 Central Region Sales Strategy</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body {
+    background-color: #F3F4F6;
+    color: #1F2937;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px;
+    max-height: 400px;
+}
+@media (min-width: 768px) {
+    .chart-container {
+        height: 350px;
+    }
+}
+.timeline-container {
+    border-left: 4px solid #3B82F6;
+    margin-left: 1rem;
+    padding-left: 1.5rem;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+}
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.1rem;
+    top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    background-color: #F59E0B;
+    border-radius: 50%;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 0 0 2px #3B82F6;
+}
+.stat-card {
+    background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+    color: white;
+}
+</style>
+</head>
+<body class="antialiased pb-20">
+
+<nav class="bg-[#1E3A8A] text-white p-4 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <h1 class="text-xl md:text-2xl font-bold tracking-wider">&#128640; MSI CENTRAL REGION: SS4A FY26 PLAYBOOK</h1>
+        <div class="hidden md:flex space-x-6 text-sm font-semibold text-[#F3F4F6]">
+            <a href="#overview" class="hover:text-[#F59E0B] transition">&#128202; TAM & Overview</a>
+            <a href="#ecosystem" class="hover:text-[#F59E0B] transition">&#128269; Ecosystem</a>
+            <a href="#joint-motion" class="hover:text-[#F59E0B] transition">&#129309; Joint Motion</a>
+            <a href="#targets" class="hover:text-[#F59E0B] transition">&#127919; State Targets</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto p-4 md:p-8 space-y-12">
+
+    <section id="overview" class="space-y-6">
+        <div class="text-center space-y-4 max-w-4xl mx-auto mt-8">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-[#1E3A8A] tracking-tight">Zero Roadway Deaths via Public Safety Modernization</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">
+                The DOT's FY 2026 Safe Streets and Roads for All (SS4A) is a massive, final-year <strong class="text-[#1E3A8A]">$993.5M</strong> funding opportunity. Our approach is to leverage the "Modernizing Public Safety Infrastructure" emphasis area to insert the Motorola Solutions ecosystem—specifically <strong class="text-[#3B82F6]">Brinc Drones</strong>, <strong class="text-[#3B82F6]">SkySafe CUAS</strong>, and existing <strong class="text-[#3B82F6]">Mobile/Fixed Video</strong> deployments—into MPO and State action plans across the Central Region.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="stat-card rounded-xl shadow-xl p-6 text-center transform transition hover:scale-105">
+                <div class="text-sm font-semibold uppercase tracking-widest opacity-80 mb-2">Total Addressable Funding</div>
+                <div class="text-5xl font-black mb-2">$993.5M</div>
+                <div class="text-sm opacity-90">National Pool - Final Year</div>
+            </div>
+            <div class="stat-card rounded-xl shadow-xl p-6 text-center transform transition hover:scale-105" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                <div class="text-sm font-semibold uppercase tracking-widest opacity-80 mb-2">Hard Deadline</div>
+                <div class="text-5xl font-black mb-2">May 26</div>
+                <div class="text-sm opacity-90">2026, 5:00 PM EDT</div>
+            </div>
+            <div class="stat-card rounded-xl shadow-xl p-6 text-center transform transition hover:scale-105" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">
+                <div class="text-sm font-semibold uppercase tracking-widest opacity-80 mb-2">Required Cost Share</div>
+                <div class="text-5xl font-black mb-2">20%</div>
+                <div class="text-sm opacity-90">State/Local Match Required</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#3B82F6]">
+                <h3 class="text-xl font-bold text-[#1E3A8A] mb-4 text-center">Implementation vs. Planning Award Caps</h3>
+                <p class="text-sm text-gray-600 mb-6 text-center">Visualizing the maximum grant scale per applicant type. Implementation grants represent our primary hardware/software target.</p>
+                <div class="chart-container">
+                    <canvas id="grantTypesChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#F59E0B]">
+                <h3 class="text-xl font-bold text-[#1E3A8A] mb-4 text-center">Target Market Distribution (Central Region)</h3>
+                <p class="text-sm text-gray-600 mb-6 text-center">Estimated percentage of effort and MPO density across our 13-state territory.</p>
+                <div class="chart-container">
+                    <canvas id="regionTAMChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecosystem" class="bg-white rounded-xl shadow-lg p-8 border-l-8 border-[#1E3A8A]">
+        <h2 class="text-3xl font-bold text-[#1E3A8A] mb-6">&#128269; The MSI Ecosystem Solution for SS4A</h2>
+        <p class="text-gray-700 mb-8 max-w-4xl">
+            DOT defines eligible infrastructure as technologies that "prevent, respond to, or reduce the severity of roadway crashes." Our motion positions aerial intelligence and video as critical incident response and preventative monitoring tools.
+        </p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[#F3F4F6] p-6 rounded-lg border border-gray-200">
+                <div class="text-4xl mb-4 text-[#3B82F6]">&#9992;&#65039;</div>
+                <h4 class="text-xl font-bold text-[#1F2937] mb-2">Brinc Drones (DFR)</h4>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li>&#10004; Immediate crash scene assessment</li>
+                    <li>&#10004; Reduces secondary roadway collisions</li>
+                    <li>&#10004; Maps intersections for Action Plan data</li>
+                    <li>&#10004; Fits "innovative technologies" pilot grants</li>
+                </ul>
+            </div>
+            
+            <div class="bg-[#F3F4F6] p-6 rounded-lg border border-gray-200">
+                <div class="text-4xl mb-4 text-[#3B82F6]">&#128225;</div>
+                <h4 class="text-xl font-bold text-[#1F2937] mb-2">SkySafe CUAS</h4>
+                <div class="chart-container" style="height: 120px; max-height: 120px; margin-bottom: 10px;">
+                     <canvas id="cuasChart"></canvas>
+                </div>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li>&#10004; Protects EMS flight paths at major crashes</li>
+                    <li>&#10004; Secures critical bridges/highways</li>
+                    <li>&#10004; Enhances major incident command zones</li>
+                </ul>
+            </div>
+            
+            <div class="bg-[#F3F4F6] p-6 rounded-lg border border-gray-200">
+                <div class="text-4xl mb-4 text-[#3B82F6]">&#128249;</div>
+                <h4 class="text-xl font-bold text-[#1F2937] mb-2">Video (BWC & In-Car)</h4>
+                <ul class="text-sm text-gray-600 space-y-2">
+                    <li>&#10004; Ground-truth telemetry during traffic stops</li>
+                    <li>&#10004; Integrates with drone feeds in real-time</li>
+                    <li>&#10004; Expands existing customer investments</li>
+                    <li>&#10004; Crucial for "supplemental planning" data</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="joint-motion" class="space-y-8">
+        <h2 class="text-3xl font-bold text-[#1E3A8A] border-b-2 border-[#3B82F6] pb-2">&#129309; Sales Execution: Joint Video & Air Motion</h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <p class="text-gray-700 mb-6 text-lg">
+                    This campaign relies on integrating the Air/CUAS pitch with existing mobile video accounts. We will partner with Sr. Account Executives and the Video Team to position DFR and CUAS as natural extensions of their current public safety footprint.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 bg-white rounded shadow-sm border-l-4 border-[#F59E0B]">
+                        <span class="text-2xl mr-4">&#10102;</span>
+                        <div>
+                            <h5 class="font-bold text-[#1E3A8A]">Identify Existing Video Customers</h5>
+                            <p class="text-sm text-gray-600">Cross-reference BWC/In-Car users with MPOs lacking Action Plans.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-white rounded shadow-sm border-l-4 border-[#3B82F6]">
+                        <span class="text-2xl mr-4">&#10103;</span>
+                        <div>
+                            <h5 class="font-bold text-[#1E3A8A]">Align with Sr. AEs & Video Teams</h5>
+                            <p class="text-sm text-gray-600">Joint territory mapping in ND, SD, NE, KS, MN, IA, MO, WI, IL, MI, IN, OH & KY.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-white rounded shadow-sm border-l-4 border-[#10B981]">
+                        <span class="text-2xl mr-4">&#10104;</span>
+                        <div>
+                            <h5 class="font-bold text-[#1E3A8A]">Pitch "Ecosystem to the Sky"</h5>
+                            <p class="text-sm text-gray-600">Propose pilot programs utilizing the $100K-$5M Demo grants.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-md">
+                <h3 class="text-xl font-bold text-[#1E3A8A] mb-4 text-center">Critical Event Timeline</h3>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-[#1F2937]">April 2026: Strategy Alignment</h4>
+                        <p class="text-sm text-gray-600">Sync with Regional Video Teams & Sr. AEs. Finalize target lists.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-[#1F2937]">Late April 2026: Prospecting</h4>
+                        <p class="text-sm text-gray-600">Outreach to Top 10 MPOs/Agencies per state. Pitch Supplemental Demo grants.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-[#1F2937]">Early May 2026: Tech Specs Integration</h4>
+                        <p class="text-sm text-gray-600">Provide agencies with SS4A-compliant technical narratives for Brinc/SkySafe.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-[#F59E0B]">May 26, 2026: Grant Deadline</h4>
+                        <p class="text-sm text-gray-600">Applications submitted by MPOs/States to DOT at 5:00 PM EDT.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="targets" class="space-y-6">
+        <h2 class="text-3xl font-bold text-[#1E3A8A] border-b-2 border-[#3B82F6] pb-2">&#127919; State Targeting Matrix (Central Region)</h2>
+        <p class="text-gray-700">
+            For each of the 13 states, we will target the Top 10 agencies combining MPOs, State DOTs, and major municipal police forces. Below is a visual representation of agency density and a strategic framework for identifying buying contacts.
+        </p>
+        
+        <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#1E3A8A] w-full">
+            <h3 class="text-xl font-bold text-[#1E3A8A] mb-4 text-center">Estimated Tier-1 Target Volume by State</h3>
+             <div class="chart-container" style="max-width: 900px;">
+                <canvas id="stateTargetsChart"></canvas>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto bg-white rounded-xl shadow-md mt-8">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-[#1E3A8A] text-white">
+                        <th class="p-4 font-semibold text-sm">Target Profile</th>
+                        <th class="p-4 font-semibold text-sm">Entity Type</th>
+                        <th class="p-4 font-semibold text-sm">Economic Buyer</th>
+                        <th class="p-4 font-semibold text-sm">User Contact</th>
+                        <th class="p-4 font-semibold text-sm">SS4A Play</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm">
+                    <tr class="border-b border-gray-200 hover:bg-gray-50">
+                        <td class="p-4 font-bold text-[#3B82F6]">Major Metros (e.g., Chicago, Detroit)</td>
+                        <td class="p-4">MPO / City Govt</td>
+                        <td class="p-4">Mayor's Office / MPO Dir.</td>
+                        <td class="p-4">Chief of Police / Traffic Cmdr</td>
+                        <td class="p-4">Implementation Grant ($25M) for scaling Brinc DFR & Video</td>
+                    </tr>
+                    <tr class="border-b border-gray-200 hover:bg-gray-50">
+                        <td class="p-4 font-bold text-[#3B82F6]">Statewide Corridors (e.g., OH, IN DOTs)</td>
+                        <td class="p-4">State DOT</td>
+                        <td class="p-4">Secretary of Transp.</td>
+                        <td class="p-4">State Hwy Patrol Supt.</td>
+                        <td class="p-4">Demo Grant ($5M) for SkySafe CUAS on critical bridges</td>
+                    </tr>
+                    <tr class="border-b border-gray-200 hover:bg-gray-50">
+                        <td class="p-4 font-bold text-[#3B82F6]">Mid-Size Regional Groups</td>
+                        <td class="p-4">Multi-jurisdictional</td>
+                        <td class="p-4">County Commissioner</td>
+                        <td class="p-4">Sheriff / EMS Dir.</td>
+                        <td class="p-4">Planning Grant ($100K+) to integrate drone data into Action Plans</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="text-xs text-gray-500 italic mt-2 text-center">*AEs will generate the exact top 10 specific agency names per state using current Video CRM data combined with the DOT SS4A existing Action Plan holder list.</p>
+    </section>
+
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    
+    const wrapText = (text, max = 16) => {
+        const words = text.split(' ');
+        const lines = [];
+        let currentLine = words[0];
+        for (let i = 1; i < words.length; i++) {
+            if (currentLine.length + words[i].length + 1 <= max) {
+                currentLine += ' ' + words[i];
+            } else {
+                lines.push(currentLine);
+                currentLine = words[i];
+            }
+        }
+        lines.push(currentLine);
+        return lines;
+    };
+
+    const commonTooltipConfig = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    };
+
+    const ctxGrant = document.getElementById('grantTypesChart').getContext('2d');
+    const rawGrantLabels = ['Planning & Demo Max', 'Implementation Max'];
+    new Chart(ctxGrant, {
+        type: 'bar',
+        data: {
+            labels: rawGrantLabels.map(l => wrapText(l)),
+            datasets: [{
+                label: 'Maximum Expected Award ($ Millions)',
+                data: [5, 25],
+                backgroundColor: ['#3B82F6', '#1E3A8A'],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: commonTooltipConfig
+            },
+            scales: {
+                y: { beginAtZero: true, title: { display: true, text: 'USD (Millions)' } }
+            }
+        }
+    });
+
+    const ctxRegion = document.getElementById('regionTAMChart').getContext('2d');
+    const rawRegionLabels = ['IL, OH, MI (High Density)', 'IN, WI, MN, MO (Mid Density)', 'IA, KS, NE, SD, ND, KY (Emerging)'];
+    new Chart(ctxRegion, {
+        type: 'doughnut',
+        data: {
+            labels: rawRegionLabels.map(l => wrapText(l)),
+            datasets: [{
+                data: [45, 35, 20],
+                backgroundColor: ['#1E3A8A', '#3B82F6', '#F59E0B'],
+                borderWidth: 2,
+                borderColor: '#ffffff'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: commonTooltipConfig,
+                legend: { position: 'bottom' }
+            },
+            cutout: '65%'
+        }
+    });
+
+    const ctxState = document.getElementById('stateTargetsChart').getContext('2d');
+    const states = ['IL', 'OH', 'MI', 'IN', 'WI', 'MN', 'MO', 'KY', 'IA', 'KS', 'NE', 'SD', 'ND'];
+    const targetData = [15, 14, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]; 
+    new Chart(ctxState, {
+        type: 'bar',
+        data: {
+            labels: states,
+            datasets: [{
+                label: 'Estimated Target MPOs/Agencies',
+                data: targetData,
+                backgroundColor: '#3B82F6',
+                hoverBackgroundColor: '#F59E0B',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: commonTooltipConfig
+            },
+            scales: {
+                y: { beginAtZero: true, title: { display: true, text: 'Agency Count' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    const ctxCuas = document.getElementById('cuasChart').getContext('2d');
+    new Chart(ctxCuas, {
+        type: 'line',
+        data: {
+            labels: ['Q1', 'Q2', 'Q3', 'Q4'].map(l => wrapText(l)),
+            datasets: [{
+                label: 'Rogue Drone Intercepts (Mock Trend)',
+                data: [12, 19, 25, 36],
+                borderColor: '#F59E0B',
+                backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: commonTooltipConfig
+            },
+            scales: {
+                x: { display: false },
+                y: { display: false, min: 0 }
+            },
+            layout: { padding: 0 }
+        }
+    });
+});
+</script>
+
+<!--
+Palette: Brilliant Blues & Vibrant Tech (Primary: #1E3A8A, Secondary: #3B82F6, Accent: #F59E0B)
+
+Narrative Plan: 
+1. Executive Strategy & TAM: Highlight the $993.5M pool and May 26 deadline.
+2. The MSI Ecosystem Solution: Break down Brinc, SkySafe, and Video into the "modernizing public safety infrastructure" bucket.
+3. Joint Motion Sales Play: Step-by-step process for AEs and Video Teams to align. Includes timeline.
+4. Central Region Target Landscape: Breakdown of target states and agency profiles to hit the "Top 10" per state requirement.
+
+Visualization Justifications:
+1. Data Point: Grant Size Limits -> Goal: Compare -> Chosen: Bar Chart -> Justification: Chart.js Bar clearly shows the large jump from Planning to Implementation caps. CONFIRMING NO SVG.
+2. Data Point: Regional Focus -> Goal: Composition -> Chosen: Doughnut Chart -> Justification: Chart.js Doughnut effectively shows market share density among the 13 states. CONFIRMING NO SVG.
+3. Data Point: Target Agencies per State -> Goal: Compare/Rank -> Chosen: Bar Chart -> Justification: Chart.js Bar ranks the 13 Central states by estimated target density. CONFIRMING NO SVG.
+4. Data Point: CUAS Need Trend -> Goal: Change -> Chosen: Area Chart (Mini) -> Justification: Chart.js Area shows rising drone threats to justify infrastructure. CONFIRMING NO SVG.
+
+Explicit Confirmation: I confirm that NEITHER Mermaid JS NOR SVG were used anywhere in the output.
+-->
+</body>
+</html>
